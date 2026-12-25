@@ -29,7 +29,14 @@ jobs:
           php-version: '8.5'
           extensions: zip
           coverage: none
-      - run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+      - name: Install (retried: GitHub's download host rate-limits parallel jobs)
+        run: for i in 1 2 3; do composer update --no-interaction --no-progress --prefer-dist && exit 0; sleep $((i * 30)); done; exit 1
       - run: composer lint
       - name: No dependency with a known security advisory
         run: composer audit --no-dev --locked
@@ -39,10 +46,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         php: ['8.3', '8.4', '8.5']
         laravel: ['12', '13']
         filament: ['4', '5']
+        openspout: ['']
         include:
           # The lowest openspout this package allows: the reader must not rely on anything newer.
           - php: '8.3'
@@ -62,7 +71,15 @@ jobs:
           composer require --no-update --no-interaction "filament/actions:^${{ matrix.filament }}.0"
           composer require --no-update --no-interaction --dev "filament/filament:^${{ matrix.filament }}.0" "orchestra/testbench:$TB"
           if [ -n "${{ matrix.openspout }}" ]; then composer require --no-update --no-interaction "openspout/openspout:${{ matrix.openspout }}"; fi
-      - run: composer update -W --no-interaction --no-progress --prefer-dist
+      - name: Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+      - name: Install (retried: GitHub's download host rate-limits parallel jobs)
+        run: for i in 1 2 3; do composer update -W --no-interaction --no-progress --prefer-dist && exit 0; sleep $((i * 30)); done; exit 1
+
       - name: Resolved versions
         run: |
           composer show laravel/framework | grep -E '^versions' | grep -q "v${{ matrix.laravel }}\."
