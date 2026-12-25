@@ -1,34 +1,10 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1220"/>
-      <stop offset="100%" stop-color="#0B2A22"/>
-    </linearGradient>
-    <linearGradient id="iconbg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#064E3B"/>
-    </linearGradient>
-  </defs>
-<g>
-    <rect width="512" height="512" rx="112" fill="url(#iconbg)"/>
-    <!-- sheet -->
-    <rect x="92" y="96" width="268" height="300" rx="26" fill="#F8FAFC"/>
-    <path d="M92 122 Q92 96 118 96 H334 Q360 96 360 122 V158 H92 Z" fill="#10B981"/>
-    <line x1="182" y1="96" x2="182" y2="396" stroke="#CBD5E1" stroke-width="6"/>
-    <line x1="272" y1="96" x2="272" y2="396" stroke="#CBD5E1" stroke-width="6"/>
-    <line x1="92" y1="218" x2="360" y2="218" stroke="#CBD5E1" stroke-width="6"/>
-    <line x1="92" y1="278" x2="360" y2="278" stroke="#CBD5E1" stroke-width="6"/>
-    <line x1="92" y1="338" x2="360" y2="338" stroke="#CBD5E1" stroke-width="6"/>
-    <rect x="110" y="178" width="54" height="20" rx="10" fill="#94A3B8"/>
-    <rect x="200" y="178" width="54" height="20" rx="10" fill="#94A3B8"/>
-    <rect x="110" y="238" width="54" height="20" rx="10" fill="#94A3B8"/>
-    <rect x="200" y="238" width="40" height="20" rx="10" fill="#94A3B8"/>
-    <!-- X mark on the header -->
-    <g stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"><line x1="122" y1="112" x2="152" y2="142"/><line x1="152" y1="112" x2="122" y2="142"/></g>
-    <!-- import badge: arrow into a tray -->
-    <circle cx="372" cy="372" r="86" fill="#059669" stroke="#0F172A" stroke-width="14"/>
-    <g fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M372 320 V392"/><path d="M342 364 L372 394 L402 364"/><path d="M330 412 H414"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#0B4F6C"/>
+    <g transform="rotate(-6 128 140)">
+      <path fill="#F7FAF8" fill-rule="evenodd" d="M36 20 H220 V300 H36 Z M52.0 36 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 58 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 80 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 102 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 124 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 146 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 168 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 190 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 212 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 234 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 256 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M52.0 278 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 36 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 58 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 80 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 102 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 124 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 146 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 168 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 190 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 212 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 234 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 256 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z M214.0 278 a5 5 0 1 1 -10 0 a5 5 0 1 1 10 0 Z"/>
+      <rect x="64" y="34" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="78" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="122" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="166" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="210" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="254" width="128" height="22" fill="#CBEBD8"/><rect x="64" y="166" width="128" height="22" fill="#FF3864"/><rect x="57" y="24" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="36" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="48" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="60" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="72" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="84" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="96" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="108" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="120" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="132" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="144" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="156" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="168" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="180" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="192" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="204" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="216" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="228" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="240" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="252" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="264" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="276" width="2" height="6" fill="#9DB7C4"/><rect x="57" y="288" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="24" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="36" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="48" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="60" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="72" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="84" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="96" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="108" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="120" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="132" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="144" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="156" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="168" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="180" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="192" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="204" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="216" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="228" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="240" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="252" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="264" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="276" width="2" height="6" fill="#9DB7C4"/><rect x="197" y="288" width="2" height="6" fill="#9DB7C4"/>
     </g>
-</g>
+  </g>
 </svg>

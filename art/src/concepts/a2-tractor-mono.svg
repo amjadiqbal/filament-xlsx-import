@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#000"/>
+    <path fill="#fff" fill-rule="evenodd" d="M60 28 H196 V256 H60 Z M83 56 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M83 92 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M83 128 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M83 164 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M83 200 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M83 236 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 56 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 92 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 128 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 164 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 200 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z M187 236 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 Z"/>
+    <rect x="96" y="44" width="64" height="24" fill="#000"/><rect x="96" y="116" width="64" height="24" fill="#000"/><rect x="96" y="188" width="64" height="24" fill="#000"/><rect x="62" y="151" width="8" height="3" fill="#000"/><rect x="76" y="151" width="8" height="3" fill="#000"/><rect x="90" y="151" width="8" height="3" fill="#000"/><rect x="104" y="151" width="8" height="3" fill="#000"/><rect x="118" y="151" width="8" height="3" fill="#000"/><rect x="132" y="151" width="8" height="3" fill="#000"/><rect x="146" y="151" width="8" height="3" fill="#000"/><rect x="160" y="151" width="8" height="3" fill="#000"/><rect x="174" y="151" width="8" height="3" fill="#000"/><rect x="188" y="151" width="8" height="3" fill="#000"/>
+  </g>
+</svg>

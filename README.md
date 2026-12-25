@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-xlsx-import/main/art/banner-dark.png">
-    <img alt="XLSX Import: Excel files in Filament's own ImportAction" src="https://raw.githubusercontent.com/amjadiqbal/filament-xlsx-import/main/art/banner-light.png" width="100%">
+    <img alt="XLSX Import: Excel and .ods workbooks in Filament's own ImportAction, shown as a green-bar printout of demo rows with one failed row struck through" src="https://raw.githubusercontent.com/amjadiqbal/filament-xlsx-import/main/art/banner-light.png" width="100%">
   </picture>
 </p>
 

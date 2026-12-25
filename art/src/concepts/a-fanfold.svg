@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Fan-fold printout: top panel flat, lower panel folding away, sprocket holes on both margins, two green bars. -->
+  <path fill-rule="evenodd" fill="#000" d="
+    M52 36 H204 V132 H52 Z
+    M68 52 a7 7 0 1 0 0.01 0 Z M68 84 a7 7 0 1 0 0.01 0 Z M68 116 a7 7 0 1 0 0.01 0 Z
+    M188 52 a7 7 0 1 0 0.01 0 Z M188 84 a7 7 0 1 0 0.01 0 Z M188 116 a7 7 0 1 0 0.01 0 Z
+    M86 54 H170 V74 H86 Z M86 94 H170 V114 H86 Z"/>
+  <path fill-rule="evenodd" fill="#000" d="
+    M52 142 H204 L224 222 H32 Z
+    M66 162 a7 7 0 1 0 0.01 0 Z M190 162 a7 7 0 1 0 0.01 0 Z M62 196 a7 7 0 1 0 0.01 0 Z M194 196 a7 7 0 1 0 0.01 0 Z
+    M84 168 H172 L176 186 H80 Z"/>
+</svg>
