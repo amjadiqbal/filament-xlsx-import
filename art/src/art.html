@@ -50,6 +50,8 @@
   .tabs { position: absolute; display: flex; gap: 6px; font-family: Archivo; font-stretch: 100%; }
   .tab { padding: 6px 18px 8px; border: 1.5px solid #B8C6CE; border-top: none; border-radius: 0 0 7px 7px; background: #E9EEF1; color: #4A5A63; }
   .tab.on { background: var(--paper); color: var(--ink); font-weight: 700; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--teal); }
+  .tabs.small .tab { padding: 2px 8px 3px; border-radius: 0 0 4px 4px; border-width: 1px; }
+  .tabs.small .tab.on { box-shadow: inset 0 -2px 0 var(--teal); }
   .tab.ghost { background: transparent; border-style: dashed; color: #7C8C95; text-decoration: line-through; text-decoration-color: #7C8C95; }
 
   .maker { position: absolute; right: 30px; bottom: 22px; font-family: Martian; font-stretch: 87.5%; font-size: 11px; color: var(--mark); letter-spacing: .02em; }
@@ -74,13 +76,15 @@ const ROWS = [
 const NUM = new Set([3, 4]);
 
 const v = new URLSearchParams(location.search).get('v') || 'light';
-if (v === 'dark') document.body.classList.add('dark');
+if (v === 'dark' || v === 'strip-dark') document.body.classList.add('dark');
+const STRIP = v.startsWith('strip');
 const L = {
   light:     { w: 1280, h: 640, paper: [-70, 46, 1440, 486, -2.2], rows: 7, fs: 12.4, rowH: 25, word: 92, tag: 21 },
   dark:      { w: 1280, h: 640, paper: [-70, 46, 1440, 486, -2.2], rows: 7, fs: 12.4, rowH: 25, word: 92, tag: 21 },
   social:    { w: 1280, h: 640, paper: [-60, 40, 1420, 500, -2.6], rows: 5, fs: 16, rowH: 33, word: 118, tag: 26 },
   directory: { w: 1280, h: 720, paper: [-90, 70, 1000, 560, -2.4], rows: 5, fs: 12.2, rowH: 26, word: 84, tag: 19 },
-}[v];
+  strip:     { w: 600, h: 150, paper: [-30, 10, 680, 112, -1.4], rows: 3, fs: 7.2, rowH: 13, word: 35, tag: 9 },
+}[STRIP ? 'strip' : v];
 
 const stage = document.getElementById('stage');
 stage.style.width = L.w + 'px'; stage.style.height = L.h + 'px';
@@ -93,33 +97,34 @@ const el = (tag, cls, parent, css = {}, html = '') => {
 const [px, py, pw, ph, rot] = L.paper;
 const paper = el('div', 'paper', stage, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px', transform: `rotate(${rot}deg)` });
 for (const pos of ['top', 'bottom']) {
-  const s = el('div', 'strip ' + pos, paper);
-  for (let x = 8; x < pw; x += 21) el('div', 'hole', s, { left: x + 'px' });
+  const s = el('div', 'strip ' + pos, paper, STRIP ? { height: '11px' } : {});
+  for (let x = 8; x < pw; x += (STRIP ? 11 : 21)) el('div', 'hole', s, STRIP ? { left: x + 'px', width: '5px', height: '5px', top: '3px' } : { left: x + 'px' });
 }
-for (const x of (v === 'directory' ? [] : [1190])) if (x < pw) el('div', 'fold', paper, { left: x + 'px' });
+for (const x of (v === 'directory' ? [] : STRIP ? [] : [1190])) if (x < pw) el('div', 'fold', paper, { left: x + 'px' });
 
 // Header printed on the form.
-const x0 = v === 'directory' ? 160 : 150;
-const head = el('div', 'head', paper, { left: x0 + 'px', top: '48px' });
+const x0 = v === 'directory' ? 160 : STRIP ? 54 : 150;
+const head = el('div', 'head', paper, { left: x0 + 'px', top: (STRIP ? 24 : 48) + 'px' });
 el('div', 'word', head, { fontSize: L.word + 'px' }, 'XLSX Import');
 el('div', 'tag', head, { fontSize: L.tag + 'px', marginTop: (L.word * 0.16) + 'px' },
-   v === 'social' ? 'Excel workbooks in Filament’s own ImportAction'
+   v === 'social' || STRIP ? 'Excel workbooks in Filament’s own ImportAction'
                   : 'Excel and .ods workbooks in Filament’s own ImportAction');
-if (v !== 'social' && v !== 'directory') {
+if (v === 'light' || v === 'dark') {
   el('div', 'meta', paper, { left: (x0 + 790) + 'px', top: '60px', fontSize: '12px' },
      '<b>file </b>  catalog.xlsx\n<b>sheet</b>  2026 catalog\n<b>rows </b>  7 read · 6 imported\n           demo data · test app');
 }
 
 // The rows, green bar on every other line, exactly as the Importer receives them.
-const tableTop = v === 'social' ? 230 : (v === 'directory' ? 186 : 196);
-const t = el('table', 'rows', paper, { left: x0 + 'px', top: tableTop + 'px', fontSize: L.fs + 'px' });
-const pad = v === 'social' ? '0 26px 0 10px' : '0 22px 0 8px';
+const tableTop = v === 'social' ? 230 : (v === 'directory' ? 186 : STRIP ? 26 : 196);
+const t = el('table', 'rows', paper, { left: (STRIP ? 362 : x0) + 'px', top: tableTop + 'px', fontSize: L.fs + 'px' });
+const pad = v === 'social' ? '0 26px 0 10px' : STRIP ? '0 7px 0 4px' : '0 22px 0 8px';
+const cols = STRIP ? [0, 1, 3, 4] : null;   // the strip keeps Product name, Code, Price, Stock
 const tr0 = el('tr', '', t);
-HEAD.forEach((h, i) => el('th', NUM.has(i) ? 'num' : '', tr0, { padding: pad, height: L.rowH + 'px' }, h));
+HEAD.forEach((h, i) => (!cols || cols.includes(i)) && el('th', NUM.has(i) ? 'num' : '', tr0, { padding: pad, height: L.rowH + 'px' }, h));
 const show = L.rows >= 7 ? ROWS : ROWS.slice(0, L.rows - 1).concat([ROWS[6]]);
 show.forEach((r, i) => {
   const tr = el('tr', (i % 2 === 0 ? 'bar' : '') + (r[0] === '' ? ' bad' : ''), t);
-  r.forEach((c, j) => el('td', NUM.has(j) ? 'num' : '', tr, { padding: pad, height: L.rowH + 'px' }, c || '&nbsp;'));
+  r.forEach((c, j) => (!cols || cols.includes(j)) && el('td', NUM.has(j) ? 'num' : '', tr, { padding: pad, height: L.rowH + 'px' }, c || '&nbsp;'));
 });
 
 // Hand marks, drawn after layout so they sit on the real rows.
@@ -134,17 +139,20 @@ document.fonts.ready.then(() => requestAnimationFrame(() => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'ink'); svg.setAttribute('width', pw); svg.setAttribute('height', ph);
   svg.style.left = '0px'; svg.style.top = '0px';
-  const strokeW = v === 'social' ? 3.6 : 2.8;
+  const strokeW = v === 'social' ? 3.6 : STRIP ? 1.6 : 2.8;
   svg.innerHTML =
     `<path d="M${left} ${y + 2} C ${left + (right - left) * .3} ${y - 3}, ${left + (right - left) * .7} ${y + 4}, ${right + 18} ${y - 2}"
        fill="none" stroke="#FF3864" stroke-width="${strokeW}" stroke-linecap="round"/>` +
     // arrow from the strike to the note in the margin
-    (v === 'directory' ? '' :
+    (v === 'directory' || STRIP ? '' :
     `<path d="M${right + 26} ${y - 4} q 26 -30 64 -34" fill="none" stroke="#FF3864" stroke-width="${strokeW * .8}" stroke-linecap="round"/>` +
     `<path d="M${right + 82} ${y - 46} l 10 7 l -11 6" fill="none" stroke="#FF3864" stroke-width="${strokeW * .8}" stroke-linecap="round" stroke-linejoin="round"/>`);
   paper.appendChild(svg);
   const noteSize = v === 'social' ? 34 : 27;
-  if (v === 'directory') {
+  if (STRIP) {
+    el('div', 'hand', paper, { left: (right + 10) + 'px', top: (y - 15) + 'px', fontSize: '15px', color: '#FF3864', transform: 'rotate(-3deg)' },
+       '1 row failed');
+  } else if (v === 'directory') {
     // The modal covers the right margin here, so the note goes under the struck row.
     el('div', 'hand', paper, { left: (t.offsetLeft + 30) + 'px', top: (y + 26) + 'px', fontSize: noteSize + 'px', color: '#FF3864', transform: 'rotate(-2deg)' },
        '↑ no name, so 1 row failed');
@@ -160,10 +168,11 @@ document.fonts.ready.then(() => requestAnimationFrame(() => {
        '6 rows → your ProductImporter,<br>&nbsp;&nbsp;&nbsp;unchanged');
   }
   // Workbook sheet tabs hanging under the form; the hidden sheet is crossed out (hidden sheets are skipped).
-  const tabs = el('div', 'tabs', paper, { left: (x0 - 4) + 'px', top: (ph - 1) + 'px', fontSize: (v === 'social' ? 17 : 13.5) + 'px' });
+  const tabs = el('div', 'tabs', paper, { left: (x0 - 4) + 'px', top: (ph - 1) + 'px', fontSize: (v === 'social' ? 17 : STRIP ? 7.5 : 13.5) + 'px', gap: (STRIP ? 3 : 6) + 'px' });
+  if (STRIP) tabs.classList.add('small');
   el('div', 'tab', tabs, {}, 'Read me');
   el('div', 'tab on', tabs, {}, '2026 catalog');
-  if (v !== 'social') el('div', 'tab ghost', tabs, {}, 'Internal costs');
+  if (v !== 'social' && !STRIP) el('div', 'tab ghost', tabs, {}, 'Internal costs');
   document.body.dataset.ready = '1';
 }));
 
@@ -174,7 +183,7 @@ if (v === 'directory') {
   const hand = el('div', 'hand', stage, { left: '290px', top: '540px', fontSize: '31px', color: '#0B4F6C', transform: 'rotate(-4deg)' },
                   'right sheet picked, columns guessed →');
 }
-el('div', 'maker', stage, {}, 'amjadiqbal / filament');
+el('div', 'maker', stage, STRIP ? { right: '14px', bottom: '8px', fontSize: '6.5px' } : {}, 'amjadiqbal / filament');
 </script>
 </body>
 </html>

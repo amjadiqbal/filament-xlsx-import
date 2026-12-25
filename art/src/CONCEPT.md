@@ -10,6 +10,8 @@
   Labelled "demo data · test app".
 - **Directory image:** the same printout next to a real 2x capture of the import modal (Laravel 13.49, Filament 5.12.7,
   XLSX Import v1.0.2 from Packagist) with that workbook uploaded: sheet picked, columns guessed.
+- **1200×300 strips** (`banner-1200x300-*.png`, for the amjad.com.pk banner slot): the same printout recomposed as
+  a narrow strip, wordmark left, three real rows with the struck one right, sheet tabs under it.
 - **Icon:** the printout reduced: a tilted sheet of continuous-form paper on an ink-teal tile, sprocket holes and
   perforations down both margins, green bars, one bar in red (the failed row). Reads as a printout at 32 px.
 - **Type:** Archivo (OFL) at 125% width for the wordmark and tagline, Martian Mono (OFL) for the printed rows, Caveat
