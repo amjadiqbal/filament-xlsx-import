@@ -35,7 +35,7 @@ jobs:
           path: ~/.cache/composer/files
           key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
           restore-keys: composer-${{ runner.os }}-
-      - name: Install (retried: GitHub's download host rate-limits parallel jobs)
+      - name: Install, retried (GitHub's download host rate-limits parallel jobs)
         run: for i in 1 2 3; do composer update --no-interaction --no-progress --prefer-dist && exit 0; sleep $((i * 30)); done; exit 1
       - run: composer lint
       - name: No dependency with a known security advisory
@@ -77,7 +77,7 @@ jobs:
           path: ~/.cache/composer/files
           key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
           restore-keys: composer-${{ runner.os }}-
-      - name: Install (retried: GitHub's download host rate-limits parallel jobs)
+      - name: Install, retried (GitHub's download host rate-limits parallel jobs)
         run: for i in 1 2 3; do composer update -W --no-interaction --no-progress --prefer-dist && exit 0; sleep $((i * 30)); done; exit 1
 
       - name: Resolved versions
