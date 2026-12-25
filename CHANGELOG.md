@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-25
+
+### Security
+
+- Requires openspout 4.33.1 or later. openspout up to 4.33.0 can be made to exhaust memory by a crafted .xlsx or .ods
+  file with unbounded attributes (advisory PKSA-fzw3-cjhk-3239 / GHSA-84qc-g7hh-cwgg, high). This plugin reads
+  uploaded workbooks with openspout's readers, so any user who can open the import modal could take down the request.
+  Please update.
+- PHP 8.3 or later is now required, because openspout 4.33.1 needs it.
+
 ### Changed
 
 - The missing-sheet message says the sheet must be visible and how `sheet()` matches (by name, or by position from 0).
@@ -44,6 +54,7 @@ First release.
 - The sheet picker starts on the sheet whose headings match the Importer best.
 - Workbooks are read once per import (rows buffered to a temp file); `timeLimit()` (default 300 s) for large files.
 
-[Unreleased]: https://github.com/amjadiqbal/filament-xlsx-import/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/amjadiqbal/filament-xlsx-import/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/amjadiqbal/filament-xlsx-import/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/amjadiqbal/filament-xlsx-import/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/amjadiqbal/filament-xlsx-import/releases/tag/v1.0.0

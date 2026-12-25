@@ -11,7 +11,7 @@ Filament's `ImportAction` reads CSV files only. This plugin is a drop-in replace
 and OpenDocument (`.ods`) workbooks, with a sheet picker. Your existing `Importer` classes, queued jobs, completion
 notifications and the failed-rows download keep working exactly as before. It works with Filament 4 and 5, and adds no
 dependencies: it reads workbooks with [openspout](https://github.com/openspout/openspout), which Filament already
-installs.
+installs (version 4.33.1 or later is required: older versions can be crashed by a crafted workbook).
 
 [![Latest Version](https://img.shields.io/packagist/v/amjadiqbal/filament-xlsx-import.svg?style=flat-square)](https://packagist.org/packages/amjadiqbal/filament-xlsx-import)
 [![PHP Version](https://img.shields.io/packagist/php-v/amjadiqbal/filament-xlsx-import?style=flat-square)](https://packagist.org/packages/amjadiqbal/filament-xlsx-import)
@@ -45,7 +45,7 @@ installs.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
 - Filament 4 or 5, on Laravel 12 or 13
 - The PHP `zip` extension (openspout already needs it)
 
