@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Three spreadsheet rows dropping into a hopper whose spout is a single row. -->
-  <path fill="#000" d="M44 36 H212 V60 H44 Z M60 72 H196 V96 H60 Z M76 108 H180 V132 H76 Z"/>
-  <path fill="#000" d="M28 148 H228 L164 196 V224 H92 V196 Z"/>
-</svg>

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- A workbook page with its sheet tabs: the second tab is the one picked, raised and joined to the page. -->
-  <path fill-rule="evenodd" fill="#000" d="
-    M40 40 H216 V176 H140 V208 H108 L100 176 H40 Z
-    M60 60 H104 V84 H60 Z M116 60 H196 V84 H116 Z
-    M60 96 H104 V120 H60 Z M116 96 H196 V120 H116 Z
-    M60 132 H104 V156 H60 Z M116 132 H196 V156 H116 Z"/>
-  <path fill="#000" d="M48 186 H92 L86 208 H54 Z"/>
-</svg>

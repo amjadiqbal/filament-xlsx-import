@@ -4,65 +4,60 @@
 <meta charset="utf-8">
 <title>XLSX Import art</title>
 <style>
-  @font-face { font-family: Archivo; src: url(fonts/Archivo.ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+  @font-face { font-family: Mona; src: url(fonts/MonaSans.ttf); font-weight: 200 900; font-stretch: 75% 125%; }
   @font-face { font-family: Martian; src: url(fonts/MartianMono.ttf); font-weight: 100 800; font-stretch: 75% 112.5%; }
-  @font-face { font-family: Caveat; src: url(fonts/Caveat.ttf); font-weight: 400 700; }
+  @font-face { font-family: Reenie; src: url(fonts/ReenieBeanie.ttf); }
 
   :root {
-    --ink: #13222B;        /* printer ink */
-    --paper: #FBFCFA;      /* continuous-form paper */
-    --bar: #D5EEDD;        /* green bar */
-    --perf: #A9BBC5;       /* perforations */
-    --teal: #0B4F6C;       /* pen and tile */
-    --red: #FF3864;        /* the failed row (strokes and text only) */
-    --desk: #E3E9ED;
-    --mark: #5B6B75;
+    --ground: #FFE53B;     /* lemon-sunflower desk (hue 54: black edges and shadows on it stay olive, never brown) */
+    --cloth: #2F5BEA;      /* royal-blue ledger binding, also the pencil */
+    --page: #FBFBF8;       /* cool ledger paper */
+    --rule: #9BB7E8;       /* blue ruling */
+    --red: #F0304A;        /* red double rule and the correction (strokes and text only) */
+    --ink: #121212;
+    --mark: #2B2B2B;
   }
-  body.dark { --desk: #0D1820; --mark: #8FA3AE; }
+  body.dark { --ground: #191D27; --mark: #9AA3B5; }
   html, body { margin: 0; padding: 0; }
-  body { background: var(--desk); overflow: hidden; }
-  #stage { position: relative; overflow: hidden; background: var(--desk); }
+  body { background: var(--ground); overflow: hidden; }
+  #stage { position: relative; overflow: hidden; background: var(--ground); }
 
-  .paper { position: absolute; background: var(--paper); box-shadow: 0 1px 0 rgba(19,34,43,.10), 0 10px 26px rgba(19,34,43,.10); }
-  body.dark .paper { box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.45); }
-  .strip { position: absolute; left: 0; right: 0; height: 22px; }
-  .strip.top { top: 0; border-bottom: 2px dashed var(--perf); }
-  .strip.bottom { bottom: 0; border-top: 2px dashed var(--perf); }
-  .hole { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--desk); top: 6.5px; }
-  .fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--perf); }
+  .book { position: absolute; background: var(--cloth); border-radius: 10px; }
+  body.dark .book { box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  body:not(.dark) .book { box-shadow: 0 3px 0 rgba(18,18,18,.18), 0 18px 34px rgba(18,18,18,.16); }
+  .page { position: absolute; background: var(--page); overflow: hidden; }
+  .gutter { position: absolute; top: 0; bottom: 0; width: 30px;
+            background: linear-gradient(90deg, rgba(18,18,18,0), rgba(18,18,18,.10) 48%, rgba(18,18,18,.16) 50%, rgba(18,18,18,.10) 52%, rgba(18,18,18,0)); }
+  .hrule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--rule); }
+  .vrule { position: absolute; width: 0; border-left: 1px solid var(--rule); }
+  .redrule { position: absolute; top: 0; bottom: 0; width: 4px; border-left: 1.5px solid var(--red); border-right: 1.5px solid var(--red); }
 
-  .head { position: absolute; color: var(--ink); }
-  .word { font-family: Archivo; font-weight: 820; font-stretch: 125%; letter-spacing: -0.02em; line-height: .9; }
-  .tag { font-family: Archivo; font-weight: 420; font-stretch: 100%; color: #33464F; }
-  .meta { position: absolute; font-family: Martian; font-weight: 400; font-stretch: 87.5%; color: var(--ink); line-height: 1.75; white-space: pre; }
-  .meta b { font-weight: 640; }
+  .word { position: absolute; font-family: Mona; font-weight: 880; font-stretch: 125%; letter-spacing: -0.025em; line-height: .88; color: var(--ink); white-space: nowrap; }
+  .tag { position: absolute; font-family: Mona; font-weight: 460; font-stretch: 100%; color: #2E2F33; white-space: nowrap; }
+  .cell { position: absolute; font-family: Martian; font-weight: 420; font-stretch: 87.5%; color: var(--ink); white-space: nowrap; }
+  .cell.h { font-weight: 660; font-family: Mona; font-stretch: 100%; }
+  .cell.bad { color: #5E6068; }
+  .meta { position: absolute; font-family: Martian; font-stretch: 87.5%; color: #3A3C42; white-space: nowrap; }
+  .hand { position: absolute; font-family: Reenie; color: var(--cloth); white-space: nowrap; line-height: .95; }
+  svg.ink { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 
-  table.rows { position: absolute; border-collapse: collapse; font-family: Martian; font-stretch: 87.5%; color: var(--ink); }
-  table.rows th { font-weight: 640; text-align: left; border-bottom: 1.5px solid var(--ink); }
-  table.rows td, table.rows th { white-space: nowrap; }
-  table.rows td.num, table.rows th.num { text-align: right; }
-  table.rows tr.bar td { background: var(--bar); }
-  table.rows tr.bad td { color: #4A5A63; }
+  .tab { position: absolute; background: var(--page); border: 1.5px solid #B9C6DE; border-left: none; border-radius: 0 7px 7px 0;
+         font-family: Mona; font-stretch: 100%; font-weight: 600; color: #4B4F58; display: flex; align-items: center; justify-content: center; }
+  .tab span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .tab.on { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .tab.ghost { background: transparent; border-style: dashed; border-color: rgba(18,18,18,.45); color: rgba(18,18,18,.55); }
+  body.dark .tab.ghost { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.55); }
+  .tab.ghost span { text-decoration: line-through; }
 
-  .hand { position: absolute; font-family: Caveat; font-weight: 600; white-space: nowrap; }
-  svg.ink { position: absolute; overflow: visible; }
-
-  .tabs { position: absolute; display: flex; gap: 6px; font-family: Archivo; font-stretch: 100%; }
-  .tab { padding: 6px 18px 8px; border: 1.5px solid #B8C6CE; border-top: none; border-radius: 0 0 7px 7px; background: #E9EEF1; color: #4A5A63; }
-  .tab.on { background: var(--paper); color: var(--ink); font-weight: 700; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--teal); }
-  .tabs.small .tab { padding: 2px 8px 3px; border-radius: 0 0 4px 4px; border-width: 1px; }
-  .tabs.small .tab.on { box-shadow: inset 0 -2px 0 var(--teal); }
-  .tab.ghost { background: transparent; border-style: dashed; color: #7C8C95; text-decoration: line-through; text-decoration-color: #7C8C95; }
-
-  .maker { position: absolute; right: 30px; bottom: 22px; font-family: Martian; font-stretch: 87.5%; font-size: 11px; color: var(--mark); letter-spacing: .02em; }
-  .shot { position: absolute; border-radius: 12px; box-shadow: 0 2px 0 rgba(19,34,43,.08), 0 24px 48px rgba(19,34,43,.16); }
+  .maker { position: absolute; font-family: Martian; font-stretch: 87.5%; color: var(--mark); letter-spacing: .02em; }
+  .shot { position: absolute; border-radius: 12px; box-shadow: 0 3px 0 rgba(18,18,18,.14), 0 24px 46px rgba(18,18,18,.20); }
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script>
-// Real rows from the plugin's demo workbook (catalog.xlsx, sheet "2026 catalog"), as the plugin hands them to the
-// Importer. The nameless BAD-1 row is the one the test import reported as failed.
+// Real rows from the plugin's demo workbook (catalog.xlsx, sheet "2026 catalog"), exactly as the plugin hands them to
+// the Importer. The nameless BAD-1 row is the one the test import reported as failed.
 const HEAD = ['Product name', 'Code', 'Category', 'Price', 'Stock', 'Release date', 'Active'];
 const ROWS = [
   ['Desk lamp', 'LAMP-01', 'Lighting', '19.99', '12', '2026-01-31', '1'],
@@ -73,18 +68,20 @@ const ROWS = [
   ['Cable tray', '00123', 'Accessories', '12.75', '120', '2026-03-09', '1'],
   ['', 'BAD-1', 'Desks', '10', '1', '2026-01-01', '1'],
 ];
-const NUM = new Set([3, 4]);
 
 const v = new URLSearchParams(location.search).get('v') || 'light';
-if (v === 'dark' || v === 'strip-dark') document.body.classList.add('dark');
-const STRIP = v.startsWith('strip');
+const dark = v === 'dark' || v === 'strip-dark';
+if (dark) document.body.classList.add('dark');
+const kind = v.startsWith('strip') ? 'strip' : (v === 'dark' ? 'light' : v);
+
+// Layout per output. The book is an open ledger spread; columns run across the gutter like a real ledger.
+//   book: [left, top, width, height, rotation]   s: scale of type and ruling
 const L = {
-  light:     { w: 1280, h: 640, paper: [-70, 46, 1440, 486, -2.2], rows: 7, fs: 12.4, rowH: 25, word: 92, tag: 21 },
-  dark:      { w: 1280, h: 640, paper: [-70, 46, 1440, 486, -2.2], rows: 7, fs: 12.4, rowH: 25, word: 92, tag: 21 },
-  social:    { w: 1280, h: 640, paper: [-60, 40, 1420, 500, -2.6], rows: 5, fs: 16, rowH: 33, word: 118, tag: 26 },
-  directory: { w: 1280, h: 720, paper: [-90, 70, 1000, 560, -2.4], rows: 5, fs: 12.2, rowH: 26, word: 84, tag: 19 },
-  strip:     { w: 600, h: 150, paper: [-30, 10, 680, 112, -1.4], rows: 3, fs: 7.2, rowH: 13, word: 35, tag: 9 },
-}[STRIP ? 'strip' : v];
+  light:     { w: 1280, h: 640, book: [70, 54, 1150, 700, -2.2], s: 1,    rows: 7, word: 70,  tag: 17,  tabs: true,  notes: 2 },
+  social:    { w: 1280, h: 640, book: [50, 50, 1190, 720, -2.6], s: 1.16, rows: 5, word: 64,  tag: 17,  tabs: true,  notes: 1 },
+  directory: { w: 1280, h: 720, book: [34, 70, 760, 760, -2.4],  s: .80,  rows: 6, word: 44,  tag: 11.5,  tabs: true,  notes: 1 },
+  strip:     { w: 600,  h: 150, book: [16, 16, 620, 260, -1.6],  s: .40,  rows: 3, word: 24,  tag: 6.5, tabs: false, notes: 0 },
+}[kind];
 
 const stage = document.getElementById('stage');
 stage.style.width = L.w + 'px'; stage.style.height = L.h + 'px';
@@ -92,98 +89,88 @@ const el = (tag, cls, parent, css = {}, html = '') => {
   const e = document.createElement(tag); if (cls) e.className = cls;
   Object.assign(e.style, css); e.innerHTML = html; parent.appendChild(e); return e;
 };
+const px = (n) => n + 'px';
 
-// The paper: continuous form, bleeding off the frame, tilted like a sheet fed by hand.
-const [px, py, pw, ph, rot] = L.paper;
-const paper = el('div', 'paper', stage, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px', transform: `rotate(${rot}deg)` });
-for (const pos of ['top', 'bottom']) {
-  const s = el('div', 'strip ' + pos, paper, STRIP ? { height: '11px' } : {});
-  for (let x = 8; x < pw; x += (STRIP ? 11 : 21)) el('div', 'hole', s, STRIP ? { left: x + 'px', width: '5px', height: '5px', top: '3px' } : { left: x + 'px' });
+const [bx, by, bw, bh, rot] = L.book, S = L.s, cover = 12 * Math.max(S, .6);
+const book = el('div', 'book', stage, { left: px(bx), top: px(by), width: px(bw), height: px(bh), transform: `rotate(${rot}deg)` });
+const pw = (bw - cover * 2) / 2, ph = bh - cover * 2;
+const left = el('div', 'page', book, { left: px(cover), top: px(cover), width: px(pw), height: px(ph), borderRadius: '4px 0 0 4px' });
+const right = el('div', 'page', book, { left: px(cover + pw), top: px(cover), width: px(pw), height: px(ph), borderRadius: '0 4px 4px 0' });
+el('div', 'gutter', book, { left: px(cover + pw - 15), top: px(cover), height: px(ph) });
+
+// Ruling: blue lines on both pages; a red double rule inside the left page's margin.
+const top0 = 168 * S, rowH = 30 * S;
+for (const p of [left, right]) for (let y = top0; y < ph; y += rowH) el('div', 'hrule', p, { top: px(y) });
+el('div', 'redrule', left, { left: px(44 * S) });
+
+// Title printed at the head of the left page.
+const titleX = 64 * S;
+el('div', 'word', left, { left: px(titleX), top: px(38 * S), fontSize: px(L.word) }, 'XLSX Import');
+el('div', 'tag', left, { left: px(titleX + 2), top: px(38 * S + L.word * .98), fontSize: px(L.tag) },
+   kind === 'social' || kind === 'strip' ? 'Excel workbooks in Filament’s own ImportAction'
+                                          : 'Excel and .ods workbooks in Filament’s own ImportAction');
+if (kind === 'light') {
+  el('div', 'meta', right, { left: px(36), top: px(52), fontSize: px(12), lineHeight: '1.8', whiteSpace: 'pre' },
+     'file     catalog.xlsx\nsheet    2026 catalog\nrows     7 read · 6 imported\n         demo data · test app');
 }
-for (const x of (v === 'directory' ? [] : STRIP ? [] : [1190])) if (x < pw) el('div', 'fold', paper, { left: x + 'px' });
 
-// Header printed on the form.
-const x0 = v === 'directory' ? 160 : STRIP ? 54 : 150;
-const head = el('div', 'head', paper, { left: x0 + 'px', top: (STRIP ? 24 : 48) + 'px' });
-el('div', 'word', head, { fontSize: L.word + 'px' }, 'XLSX Import');
-el('div', 'tag', head, { fontSize: L.tag + 'px', marginTop: (L.word * 0.16) + 'px' },
-   v === 'social' || STRIP ? 'Excel workbooks in Filament’s own ImportAction'
-                  : 'Excel and .ods workbooks in Filament’s own ImportAction');
-if (v === 'light' || v === 'dark') {
-  el('div', 'meta', paper, { left: (x0 + 790) + 'px', top: '60px', fontSize: '12px' },
-     '<b>file </b>  catalog.xlsx\n<b>sheet</b>  2026 catalog\n<b>rows </b>  7 read · 6 imported\n           demo data · test app');
-}
-
-// The rows, green bar on every other line, exactly as the Importer receives them.
-const tableTop = v === 'social' ? 230 : (v === 'directory' ? 186 : STRIP ? 26 : 196);
-const t = el('table', 'rows', paper, { left: (STRIP ? 362 : x0) + 'px', top: tableTop + 'px', fontSize: L.fs + 'px' });
-const pad = v === 'social' ? '0 26px 0 10px' : STRIP ? '0 7px 0 4px' : '0 22px 0 8px';
-const cols = STRIP ? [0, 1, 3, 4] : null;   // the strip keeps Product name, Code, Price, Stock
-const tr0 = el('tr', '', t);
-HEAD.forEach((h, i) => (!cols || cols.includes(i)) && el('th', NUM.has(i) ? 'num' : '', tr0, { padding: pad, height: L.rowH + 'px' }, h));
+// Columns: three on the left page, four on the right, each cell sitting on a ruled line.
+const fs = 12.6 * S;
+const colL = [[titleX, 0], [titleX + 168 * S, 1], [titleX + 280 * S, 2]];
+const colR = [[150 * S, 3, 'num'], [232 * S, 4, 'num'], [270 * S, 5], [418 * S, 6]];
 const show = L.rows >= 7 ? ROWS : ROWS.slice(0, L.rows - 1).concat([ROWS[6]]);
-show.forEach((r, i) => {
-  const tr = el('tr', (i % 2 === 0 ? 'bar' : '') + (r[0] === '' ? ' bad' : ''), t);
-  r.forEach((c, j) => (!cols || cols.includes(j)) && el('td', NUM.has(j) ? 'num' : '', tr, { padding: pad, height: L.rowH + 'px' }, c || '&nbsp;'));
+const lineY = (i) => top0 + rowH * i - fs * 1.32;          // the text sits just above ruled line i
+const put = (page, cols, r, i, bad, head) => cols.forEach(([x, j, cls]) => {
+  const t = head ? HEAD[j] : r[j];
+  const c = el('div', 'cell' + (head ? ' h' : '') + (bad ? ' bad' : ''), page,
+               { top: px(lineY(i)), fontSize: px(head ? fs * 1.02 : fs) }, t || '');
+  if (cls === 'num') c.style.right = px(pw - x); else c.style.left = px(x);
 });
+put(left, colL, null, 0, false, true); put(right, colR, null, 0, false, true);
+show.forEach((r, i) => { const bad = r[0] === ''; put(left, colL, r, i + 1, bad); put(right, colR, r, i + 1, bad); });
+if (kind !== 'strip') for (const x of [162 * S, 248 * S, 404 * S]) el('div', 'vrule', right, { left: px(x), top: px(top0 - rowH), height: px(rowH * (show.length + 1)) });
 
-// Hand marks, drawn after layout so they sit on the real rows.
 document.fonts.ready.then(() => requestAnimationFrame(() => {
-  const badRow = t.querySelector('tr.bad');
-  const tb = t.getBoundingClientRect(), pb = paper.getBoundingClientRect(), rb = badRow.getBoundingClientRect();
-  // Positions relative to the (rotated) paper: use offsets, not client rects.
-  const rowTop = badRow.offsetTop + t.offsetTop, rowH = badRow.offsetHeight;
-  const left = t.offsetLeft - 6, right = t.offsetLeft + t.offsetWidth + 4;
-  const y = rowTop + rowH * 0.42;
-  // A red pen strike through the failed row: one stroke, slightly bowed, overshooting at the end.
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'ink'); svg.setAttribute('width', pw); svg.setAttribute('height', ph);
-  svg.style.left = '0px'; svg.style.top = '0px';
-  const strokeW = v === 'social' ? 3.6 : STRIP ? 1.6 : 2.8;
-  svg.innerHTML =
-    `<path d="M${left} ${y + 2} C ${left + (right - left) * .3} ${y - 3}, ${left + (right - left) * .7} ${y + 4}, ${right + 18} ${y - 2}"
-       fill="none" stroke="#FF3864" stroke-width="${strokeW}" stroke-linecap="round"/>` +
-    // arrow from the strike to the note in the margin
-    (v === 'directory' || STRIP ? '' :
-    `<path d="M${right + 26} ${y - 4} q 26 -30 64 -34" fill="none" stroke="#FF3864" stroke-width="${strokeW * .8}" stroke-linecap="round"/>` +
-    `<path d="M${right + 82} ${y - 46} l 10 7 l -11 6" fill="none" stroke="#FF3864" stroke-width="${strokeW * .8}" stroke-linecap="round" stroke-linejoin="round"/>`);
-  paper.appendChild(svg);
-  const noteSize = v === 'social' ? 34 : 27;
-  if (STRIP) {
-    el('div', 'hand', paper, { left: (right + 10) + 'px', top: (y - 15) + 'px', fontSize: '15px', color: '#FF3864', transform: 'rotate(-3deg)' },
-       '1 row failed');
-  } else if (v === 'directory') {
-    // The modal covers the right margin here, so the note goes under the struck row.
-    el('div', 'hand', paper, { left: (t.offsetLeft + 30) + 'px', top: (y + 26) + 'px', fontSize: noteSize + 'px', color: '#FF3864', transform: 'rotate(-2deg)' },
+  // The correction: one red-ink stroke through the nameless row, across both pages, overshooting at the end.
+  const bi = show.length, y = lineY(bi) + fs * .5, sw = Math.max(2.6 * S, 1.4);
+  for (const [p, x0, x1] of [[left, titleX - 10, pw], [right, 0, 470 * S]]) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ink'); svg.setAttribute('width', pw); svg.setAttribute('height', ph);
+    const dy = p === left ? 0 : -1.5;
+    svg.innerHTML = `<path d="M${x0} ${y + 1.5 + dy} C ${x0 + (x1 - x0) * .4} ${y - 1 + dy}, ${x0 + (x1 - x0) * .7} ${y + 2 + dy}, ${x1} ${y - .5 + dy}"
+      fill="none" stroke="#F0304A" stroke-width="${sw}" stroke-linecap="round"/>`;
+    p.appendChild(svg);
+  }
+  if (L.notes >= 1) {
+    el('div', 'hand', right, { left: px((kind === 'directory' ? 40 : 150) * S), top: px(y + 14 * S), fontSize: px(34 * S), transform: 'rotate(-3deg)' },
        '↑ no name, so 1 row failed');
-  } else {
-    el('div', 'hand', paper, { left: (right + 100) + 'px', top: (y - 66) + 'px', fontSize: noteSize + 'px', color: '#FF3864', transform: 'rotate(-3deg)' },
-       'no name, so<br>1 row failed');
   }
-  if (v === 'light' || v === 'dark') {
-    // Teal margin note beside the good rows.
-    const r2 = t.querySelectorAll('tr')[2];
-    const y2 = r2.offsetTop + t.offsetTop;
-    el('div', 'hand', paper, { left: (right + 34) + 'px', top: (y2 - 8) + 'px', fontSize: '27px', color: '#0B4F6C', transform: 'rotate(-4deg)' },
-       '6 rows → your ProductImporter,<br>&nbsp;&nbsp;&nbsp;unchanged');
+  if (L.notes >= 2) {
+    el('div', 'hand', left, { left: px(titleX + 20), top: px(lineY(bi + 2) + 6), fontSize: px(32), transform: 'rotate(-2deg)', color: '#3E4250' },
+       '6 rows → your ProductImporter, unchanged');
   }
-  // Workbook sheet tabs hanging under the form; the hidden sheet is crossed out (hidden sheets are skipped).
-  const tabs = el('div', 'tabs', paper, { left: (x0 - 4) + 'px', top: (ph - 1) + 'px', fontSize: (v === 'social' ? 17 : STRIP ? 7.5 : 13.5) + 'px', gap: (STRIP ? 3 : 6) + 'px' });
-  if (STRIP) tabs.classList.add('small');
-  el('div', 'tab', tabs, {}, 'Read me');
-  el('div', 'tab on', tabs, {}, '2026 catalog');
-  if (v !== 'social' && !STRIP) el('div', 'tab ghost', tabs, {}, 'Internal costs');
+  if (kind === 'strip') {
+    el('div', 'hand', right, { left: px(150 * S), top: px(y + 6 * S), fontSize: px(15), transform: 'rotate(-3deg)' }, '↑ 1 row failed');
+  }
+
+  // Thumb-index tabs on the fore-edge: the workbook's sheets. The open one is inked; the hidden one is crossed out.
+  if (L.tabs) {
+    const tw = 30 * Math.max(S, .8), th = 118 * S, gap = 10 * S, x = bw - 1;
+    [['Read me', ''], ['2026 catalog', 'on'], ['Internal costs', 'ghost']].forEach(([label, cls], i) => {
+      el('div', 'tab ' + cls, book, { left: px(x), top: px(cover + 40 * S + i * (th + gap)), width: px(tw), height: px(th), fontSize: px(12.5 * Math.max(S, .85)) },
+         `<span>${label}</span>`);
+    });
+  }
   document.body.dataset.ready = '1';
 }));
 
-if (v === 'directory') {
-  // The real import modal (Filament 5 test app, captured at 2x), as it looks with this workbook.
-  const img = el('img', 'shot', stage, { right: '74px', top: '46px', width: '420px', transform: 'rotate(1.6deg)' });
+if (kind === 'directory') {
+  // The real import modal (Filament 5 test app, captured at 2x) with this workbook uploaded.
+  const img = el('img', 'shot', stage, { right: '42px', top: '46px', width: '404px', transform: 'rotate(1.6deg)' });
   img.src = 'modal-light@2x.png';
-  const hand = el('div', 'hand', stage, { left: '290px', top: '540px', fontSize: '31px', color: '#0B4F6C', transform: 'rotate(-4deg)' },
-                  'right sheet picked, columns guessed →');
 }
-el('div', 'maker', stage, STRIP ? { right: '14px', bottom: '8px', fontSize: '6.5px' } : {}, 'amjadiqbal / filament');
+el('div', 'maker', stage, kind === 'strip' ? { right: '12px', top: '3px', fontSize: '5.5px' } : { right: '28px', top: '16px', fontSize: '11px' },
+   'amjadiqbal / filament');
 </script>
 </body>
 </html>
