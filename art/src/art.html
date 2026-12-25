@@ -9,8 +9,9 @@
   @font-face { font-family: Reenie; src: url(fonts/ReenieBeanie.ttf); }
 
   :root {
-    --ground: #FFE53B;     /* lemon-sunflower desk (hue 54: black edges and shadows on it stay olive, never brown) */
-    --cloth: #2F5BEA;      /* royal-blue ledger binding, also the pencil */
+    --ground: #F5EC45;     /* lemon desk (hue 57: black edges and shadows on it stay olive, never brown) */
+    --cloth: #1B1D23;      /* black cloth ledger binding */
+    --pencil: #2F5BEA;     /* blue pencil: small accents only (notes, the open tab) */
     --page: #FBFBF8;       /* cool ledger paper */
     --rule: #9BB7E8;       /* blue ruling */
     --red: #F0304A;        /* red double rule and the correction (strokes and text only) */
@@ -38,13 +39,13 @@
   .cell.h { font-weight: 660; font-family: Mona; font-stretch: 100%; }
   .cell.bad { color: #5E6068; }
   .meta { position: absolute; font-family: Martian; font-stretch: 87.5%; color: #3A3C42; white-space: nowrap; }
-  .hand { position: absolute; font-family: Reenie; color: var(--cloth); white-space: nowrap; line-height: .95; }
+  .hand { position: absolute; font-family: Reenie; color: var(--pencil); white-space: nowrap; line-height: .95; }
   svg.ink { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 
   .tab { position: absolute; background: var(--page); border: 1.5px solid #B9C6DE; border-left: none; border-radius: 0 7px 7px 0;
          font-family: Mona; font-stretch: 100%; font-weight: 600; color: #4B4F58; display: flex; align-items: center; justify-content: center; }
   .tab span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-  .tab.on { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .tab.on { background: var(--pencil); color: #FFFFFF; border-color: var(--pencil); }
   .tab.ghost { background: transparent; border-style: dashed; border-color: rgba(18,18,18,.45); color: rgba(18,18,18,.55); }
   body.dark .tab.ghost { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.55); }
   .tab.ghost span { text-decoration: line-through; }
