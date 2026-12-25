@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Authenticated downloads: anonymous ones from codeload.github.com hit HTTP 429 when the matrix runs in parallel.
+  COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -63,6 +67,6 @@ jobs:
         run: |
           composer show laravel/framework | grep -E '^versions' | grep -q "v${{ matrix.laravel }}\."
           composer show filament/actions | grep -E '^versions' | grep -q "v${{ matrix.filament }}\."
-          composer show laravel/framework filament/actions openspout/openspout | grep -E '^(name|versions)'
+          for p in laravel/framework filament/actions openspout/openspout; do composer show "$p" | grep -E '^(name|versions)'; done
       - run: composer analyse
       - run: composer test
